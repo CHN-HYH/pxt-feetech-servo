@@ -27,3 +27,5 @@ basic.forever(function () {
 ## Wiring Notes
 
 The servo bus uses serial communication at `115200` baud. Connect the micro:bit TX pin to the servo bus input through the correct level/power interface for your servo driver board. Do not power servos directly from the micro:bit.
+=======
+# pxt-feetech-servo
