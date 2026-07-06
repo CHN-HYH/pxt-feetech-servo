@@ -1,7 +1,7 @@
 /**
- * Feetech serial bus servo blocks.
+ * Feetech 串行总线舵机积木。
  */
-//% weight=90 color=#1f77b4 icon="\uf085" block="Feetech Servo"
+//% weight=90 color=#1f77b4 icon="\uf085" block="Feetech 舵机"
 namespace feetechServo {
     const CMD_READ = 0x02
     const CMD_WRITE = 0x03
@@ -17,10 +17,10 @@ namespace feetechServo {
     let received = false
 
     /**
-     * Configure the micro:bit serial pins for Feetech bus servo communication.
+     * 配置 micro:bit 串口引脚，用于和 Feetech 总线舵机通信。
      */
     //% blockId=feetech_servo_init
-    //% block="Feetech init TX %tx RX %rx baud %baud"
+    //% block="Feetech 初始化 TX %tx RX %rx 波特率 %baud"
     //% tx.defl=SerialPin.P14 rx.defl=SerialPin.P15 baud.defl=BaudRate.BaudRate115200
     //% weight=100
     export function init(tx: SerialPin, rx: SerialPin, baud: BaudRate): void {
@@ -28,11 +28,11 @@ namespace feetechServo {
     }
 
     /**
-     * Move a servo to a target position.
-     * ID 254 broadcasts to all servos on the bus.
+     * 控制舵机移动到目标位置。
+     * ID 254 会向总线上的所有舵机广播指令。
      */
     //% blockId=feetech_servo_move
-    //% block="Feetech servo ID %id move to %position time %time"
+    //% block="Feetech 舵机 ID %id 移动到 %position 用时 %time"
     //% id.min=1 id.max=254 id.defl=1
     //% position.min=96 position.max=4000 position.defl=1000
     //% time.min=0 time.max=30000 time.defl=1000
@@ -55,10 +55,10 @@ namespace feetechServo {
     }
 
     /**
-     * Change a servo ID. Only connect one servo when using broadcast ID 254.
+     * 修改舵机 ID。使用广播 ID 254 时，总线上只能连接一个舵机。
      */
     //% blockId=feetech_servo_set_id
-    //% block="Feetech set servo current ID %currentId to new ID %newId"
+    //% block="Feetech 设置舵机当前 ID %currentId 为新 ID %newId"
     //% currentId.min=1 currentId.max=254 currentId.defl=254
     //% newId.min=1 newId.max=250 newId.defl=1
     //% weight=80
@@ -73,10 +73,10 @@ namespace feetechServo {
     }
 
     /**
-     * Send a read-position request.
+     * 发送读取当前位置请求。
      */
     //% blockId=feetech_servo_request_position
-    //% block="Feetech request position ID %id"
+    //% block="Feetech 请求位置 ID %id"
     //% id.min=1 id.max=250 id.defl=1
     //% weight=70
     export function requestPosition(id: number): void {
@@ -90,10 +90,10 @@ namespace feetechServo {
     }
 
     /**
-     * Read the current servo position. Returns 0 when no valid response arrives before timeout.
+     * 读取舵机当前位置。超时前没有收到有效响应时返回 0。
      */
     //% blockId=feetech_servo_read_position
-    //% block="Feetech read position ID %id timeout(ms) %timeout"
+    //% block="Feetech 读取位置 ID %id 超时(毫秒) %timeout"
     //% id.min=1 id.max=250 id.defl=1
     //% timeout.min=10 timeout.max=1000 timeout.defl=100
     //% weight=60
@@ -115,10 +115,10 @@ namespace feetechServo {
     }
 
     /**
-     * Send a custom write command with up to four data bytes.
+     * 发送自定义写寄存器指令，最多携带四个数据字节。
      */
     //% blockId=feetech_servo_write_register
-    //% block="Feetech write ID %id address %address data %data0 %data1 %data2 %data3 length %length"
+    //% block="Feetech 写入 ID %id 地址 %address 数据 %data0 %data1 %data2 %data3 长度 %length"
     //% id.min=1 id.max=254 id.defl=1
     //% address.min=0 address.max=255 address.defl=42
     //% data0.min=0 data0.max=255 data1.min=0 data1.max=255 data2.min=0 data2.max=255 data3.min=0 data3.max=255

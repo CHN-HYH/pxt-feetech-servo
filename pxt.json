@@ -1,7 +1,7 @@
 {
   "name": "pxt-feetech-servo",
   "version": "0.0.1",
-  "description": "MakeCode extension for Feetech serial bus servos on micro:bit.",
+  "description": "用于 micro:bit 的 Feetech 串行总线舵机 MakeCode 扩展。",
   "license": "MIT",
   "dependencies": {
     "core": "*"
